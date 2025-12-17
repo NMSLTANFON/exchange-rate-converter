@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>匯率轉換器</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .converter {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 16px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .row span {
+      margin: 0 6px;
+    }
+
+    button {
+      background: #6c5ce7;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #5a4bcf;
+    }
+
+    #result {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="converter">
+    <h2>匯率轉換器</h2>
+
+    <input type="number" id="amount" placeholder="輸入金額" />
+
+    <div class="row">
+      <select id="fromCurrency"></select>
+      <span>→</span>
+      <select id="toCurrency"></select>
+    </div>
+
+    <button onclick="convert()">轉換</button>
+
+    <p id="result">結果會顯示在這裡</p>
+  </div>
+
+  <script>
+    const rates = {
+      TWD: 1,
+      USD: 0.031,
+      JPY: 4.6,
+      EUR: 0.029
+    };
+
+    const fromSelect = document.getElementById("fromCurrency");
+    const toSelect = document.getElementById("toCurrency");
+
+    for (let currency in rates) {
+      fromSelect.innerHTML += `<option value="${currency}">${currency}</option>`;
+      toSelect.innerHTML += `<option value="${currency}">${currency}</option>`;
+    }
+
+    fromSelect.value = "TWD";
+    toSelect.value = "USD";
+
+    function convert() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      const from = fromSelect.value;
+      const to = toSelect.value;
+
+      if (isNaN(amount)) {
+        document.getElementById("result").textContent = "請輸入金額";
+        return;
+      }
+
+      const result = amount * (rates[to] / rates[from]);
+      document.getElementById("result").textContent =
+        `${amount} ${from} = ${result.toFixed(2)} ${to}`;
+    }
+  </script>
+</body>
+</html>
